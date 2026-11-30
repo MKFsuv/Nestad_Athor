@@ -28,6 +28,5 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Content\Assets\" />
-    <Folder Include="Content\TumorBoss\SFX\" />
   </ItemGroup>
 </Project>

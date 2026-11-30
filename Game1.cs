@@ -40,6 +40,7 @@ namespace Nestad_Athor
         public Texture2D tumorBossTexture;
         public Texture2D StatupItem;
         Texture2D playerTexture;
+       
         public Texture2D cancerousCellTexture;
         Texture2D Door;
         Texture2D loadingScreenTexture;
