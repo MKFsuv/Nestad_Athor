@@ -80,6 +80,12 @@ namespace Nestad_Athor
 
         protected override void LoadContent()
         {
+
+
+            //Area for sounds 
+           chemoDead = Content.Load<SoundEffect>("Chemo//SFX//chemoDeath");
+
+
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             
             // List of the creating of Textures
@@ -88,8 +94,6 @@ namespace Nestad_Athor
 
             StatupItem = new Texture2D(GraphicsDevice, 1, 1);
             StatupItem.SetData(new[] { Color.White });
-
-            chemoDead = Content.Load<SoundEffect>("Chemo//SFX//chemoDeath");
 
             cancerousCellTexture = Content.Load<Texture2D>("BadGuys//CancerousCell");
 
@@ -118,7 +122,6 @@ namespace Nestad_Athor
             chunkofflesh.SetData(new[] { Color.White });
 
             tumorBossTexture = Content.Load<Texture2D>("Boss/brain_sheet");
-
 
             StartScreenText = Content.Load<SpriteFont>("Text//StartScreenText");
 
