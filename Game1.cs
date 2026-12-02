@@ -65,6 +65,7 @@ namespace Nestad_Athor
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
             Window.AllowAltF4 = true;
+            Window.AllowUserResizing = true;
 
             _graphics.PreferredBackBufferWidth = 1800;
             _graphics.PreferredBackBufferHeight = 1080;
@@ -212,7 +213,7 @@ namespace Nestad_Athor
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.Wheat);
+            GraphicsDevice.Clear(Color.DarkRed);
 
             
 
