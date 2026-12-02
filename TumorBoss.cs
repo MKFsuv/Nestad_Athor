@@ -229,20 +229,19 @@ namespace Nestad_Athor
 
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
-            Texture2D tearTex = game.TearsTexture;
-            Vector2 tearOrigin = new Vector2(tearTex.Width / 2f, tearTex.Height / 2f);
-            Vector2 tearScale = new Vector2(20f / tearTex.Width, 8f / tearTex.Height);
+            Vector2 tearOrigin = new Vector2(game.TearsTexture.Width / 2f, game.TearsTexture.Height / 2f);
+            Vector2 tearScale = new Vector2(20f / game.TearsTexture.Width, 8f / game.TearsTexture.Height);
 
             foreach (Tears tear in tearList)
             {
                 float angle = (float)Math.Atan2(tear.vy, tear.vx);
-                spriteBatch.Draw(tearTex, new Vector2(tear.x, tear.y), null, Color.White,
+                spriteBatch.Draw(game.TearsTexture, new Vector2(tear.x, tear.y), null, Color.White,
                     angle, tearOrigin, tearScale, SpriteEffects.None, 0f);
             }
 
             foreach (BouncingBall ball in balls)
             {
-                spriteBatch.Draw(game.EnemyHealthBarTexture, ball.Hitbox, Color.Orange);
+                spriteBatch.Draw(game.TearsTexture, ball.Hitbox, Color.HotPink);
             }
 
             if (Alive)

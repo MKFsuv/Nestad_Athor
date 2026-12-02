@@ -78,10 +78,8 @@ namespace Nestad_Athor
 
             //Door
             spriteBatch.Draw(Door, new Rectangle(0, 270, 21, 540), Color.MediumVioletRed);
-           
 
             spriteBatch.End();
-
 
             tumor.TumorBossDraw(game, spriteBatch, tumorBossTexture);
 

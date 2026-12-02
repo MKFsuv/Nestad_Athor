@@ -34,7 +34,7 @@ namespace Nestad_Athor
 
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-
+        public Texture2D TearTexture;
         SpriteBatch spriteBatch;
         Texture2D LevelWalls;
         public Texture2D tumorBossTexture;
@@ -103,14 +103,13 @@ namespace Nestad_Athor
 
             loadingScreenTexture = Content.Load<Texture2D>("LoadingScreen//LoadingScreen");
 
+            TearsTexture = Content.Load<Texture2D>("Assets//Tear");
+
             HealthBarTexture = new Texture2D(GraphicsDevice, 1, 1);
             HealthBarTexture.SetData(new[] { Color.White });
 
             EnemyHealthBarTexture = new Texture2D(GraphicsDevice, 1, 1);
             EnemyHealthBarTexture.SetData(new[] { Color.White });
-
-            TearsTexture = new Texture2D(GraphicsDevice, 1, 1);
-            TearsTexture.SetData(new[] { Color.White });
 
             SpittersTexture = new Texture2D(GraphicsDevice, 1, 1);
             SpittersTexture.SetData(new[] { Color.White });

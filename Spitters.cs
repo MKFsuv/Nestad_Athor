@@ -137,7 +137,7 @@ namespace Nestad_Athor
                             40,
                             40
                         ),
-                        Color.Blue
+                        Color.White
                     );
                 }
             }
