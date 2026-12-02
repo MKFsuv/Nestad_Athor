@@ -8,7 +8,7 @@ namespace Nestad_Athor
 {
     public class BouncingBall
     {
-        public Vector2 Position;   // top-left corner
+        public Vector2 Position;   
         public Vector2 Velocity;
         public int Size = 40;
         public float LifeLeft;
@@ -19,9 +19,9 @@ namespace Nestad_Athor
 
     public class TumorBoss
     {
-        public float x = 825;
-        public float y = 465;
-        public int Size = 150;
+        public float x = 760;
+        public float y = 400;
+        public int Size = 279;
         public int maxHealth = 300;
         public int health = 300;
         public bool hitThisSwing = false;
@@ -36,18 +36,20 @@ namespace Nestad_Athor
 
         // Ball attack
         public float BallSpeed = 450;
-        public float BallLifetime = 8f;          // seconds before the balls disappear
+        public float BallLifetime = 8f;         
         public int BallCount = 8;
 
         // Attack scheduling
-        public float AttackDelay = 2f;           // pause between attacks
-        float attackCooldown = 2f;               // time until the next attack starts
+        public float AttackDelay = 2f;           
+        float attackCooldown = 2f;              
         Random random = new Random();
 
         public List<Tears> tearList = new List<Tears>();
         public List<BouncingBall> balls = new List<BouncingBall>();
 
         public Rectangle Hitbox => new Rectangle((int)x, (int)y, Size, Size);
+
+        public AnimatedTexture animation;
 
         public void TumorBossLogic(GameTime gameTime, Player player, SoundEffect minigun, SoundEffect minigunEnd)
         {
@@ -77,6 +79,8 @@ namespace Nestad_Athor
 
             if (Alive)
             {
+                animation?.Update(deltaTime);
+
                 // Tear shoots
                 if (tearAttackTimeLeft > 0f)
                 {
@@ -216,6 +220,13 @@ namespace Nestad_Athor
             Texture2D tumorBossTexture)
 
         {
+            if (animation == null)
+            {
+                animation = new AnimatedTexture(tumorBossTexture, 7, 5f);
+                
+                animation.Crop = new Rectangle(50, 39, 93, 79);
+            }
+
             spriteBatch.Begin();
 
             Texture2D tearTex = game.TearsTexture;
@@ -236,7 +247,7 @@ namespace Nestad_Athor
 
             if (Alive)
             {
-                spriteBatch.Draw(tumorBossTexture, Hitbox, Color.Purple);
+                animation.Draw(spriteBatch, Hitbox, Color.White);
 
                 float percent = MathHelper.Clamp((float)health / maxHealth, 0f, 1f);
                 int barWidth = Size;

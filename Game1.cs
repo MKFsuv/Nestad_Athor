@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Nestad_Athor.Items;
-using System.Collections.Generic;
+
 
 //Hi
 
@@ -117,8 +117,7 @@ namespace Nestad_Athor
             chunkofflesh = new Texture2D(GraphicsDevice, 1, 1);
             chunkofflesh.SetData(new[] { Color.White });
 
-            tumorBossTexture = new Texture2D(GraphicsDevice, 1, 1);
-            tumorBossTexture.SetData(new[] { Color.White });
+            tumorBossTexture = Content.Load<Texture2D>("Boss/brain_sheet");
 
 
             StartScreenText = Content.Load<SpriteFont>("Text//StartScreenText");
