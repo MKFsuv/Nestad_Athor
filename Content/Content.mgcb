@@ -59,7 +59,7 @@
 /processorParam:Version=3.8.6.0
 /build:Chemo/SFX/chemoDeath.wav
 
-#begin Chemo/Sprites/Chemospritesheet.png
+#begin Chemo/sprites/Chemospritesheet.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -70,7 +70,7 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.6.0
-/build:Chemo/Sprites/Chemospritesheet.png;Chemo/sprites/Chemospritesheet
+/build:Chemo/sprites/Chemospritesheet.png
 
 #begin Chemo/Sprites/spritesheet.png
 /importer:TextureImporter
