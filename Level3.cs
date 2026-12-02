@@ -37,12 +37,15 @@ namespace Nestad_Athor
 
             player.PlayerMovement(gameTime, player, cancerousCell4);
 
-            if (PlayerHitbox.Intersects(Door))
+            // Doors stay locked until every enemy in the room is dead
+            bool roomCleared = !cancerousCell4.Alive && !cancerousCell5.Alive && !cancerousCell6.Alive;
+
+            if (roomCleared && PlayerHitbox.Intersects(Door))
             {
                 game.Level = 4;
                 player.x = 80;
             }
-            else if (PlayerHitbox.Intersects(Door2))
+            else if (roomCleared && PlayerHitbox.Intersects(Door2))
             {
                 game.Level = 2;
                 player.y = 100;
@@ -78,8 +81,11 @@ namespace Nestad_Athor
             spriteBatch.Draw(LevelWalls, new Rectangle(1800, 0, 1080, 20), null, Color.DarkRed, rot, Vector2.Zero, SpriteEffects.None, 0f);
 
             //Door
-            spriteBatch.Draw(Door, new Rectangle(550, 1059, 900, 21), Color.MediumVioletRed);
-            spriteBatch.Draw(Door, new Rectangle(1779, 270, 21, 540), Color.MediumVioletRed);
+            // Locked doors are darker until every enemy in the room is dead
+            Color doorColor = (!cancerousCell4.Alive && !cancerousCell5.Alive && !cancerousCell6.Alive) ? Color.MediumVioletRed : Color.Lerp(Color.MediumVioletRed, Color.Black, 0.6f);
+
+            spriteBatch.Draw(Door, new Rectangle(550, 1059, 900, 21), doorColor);
+            spriteBatch.Draw(Door, new Rectangle(1779, 270, 21, 540), doorColor);
 
             spriteBatch.End();
 

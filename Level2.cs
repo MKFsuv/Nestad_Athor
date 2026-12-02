@@ -30,13 +30,16 @@ namespace Nestad_Athor
 
             Rectangle PlayerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
 
-            if (PlayerHitbox.Intersects(Door))
+            // Doors stay locked until every enemy in the room is dead
+            bool roomCleared = !cancerousCell.Alive && !cancerousCell2.Alive;
+
+            if (roomCleared && PlayerHitbox.Intersects(Door))
             {
                 game.Level = 1;
 
                 player.x = 1600;
             }
-            else if (PlayerHitbox.Intersects(Door2))
+            else if (roomCleared && PlayerHitbox.Intersects(Door2))
             {
                 game.Level = 3;
                 player.y = 1000;
@@ -76,8 +79,11 @@ namespace Nestad_Athor
 
 
             //Door
-            spriteBatch.Draw(Door, new Rectangle(0, 270, 21, 540), Color.MediumVioletRed);
-            spriteBatch.Draw(Door, new Rectangle(550, 0, 900, 21), Color.MediumVioletRed);
+            // Locked doors are darker until every enemy in the room is dead
+            Color doorColor = (!cancerousCell2.Alive && !cancerousCell3.Alive) ? Color.MediumVioletRed : Color.Lerp(Color.MediumVioletRed, Color.Black, 0.6f);
+
+            spriteBatch.Draw(Door, new Rectangle(0, 270, 21, 540), doorColor);
+            spriteBatch.Draw(Door, new Rectangle(550, 0, 900, 21), doorColor);
 
             spriteBatch.End();
 

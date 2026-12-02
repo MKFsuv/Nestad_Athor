@@ -57,6 +57,31 @@ namespace Nestad_Athor
         public SoundEffectInstance _minigun;
         public SoundEffect minigunEnd;
 
+        KeyboardState previousKeyboardState;
+
+        // Puts the player, enemies and items back to how they start and goes to level 1
+        void Restart()
+        {
+            tears = new Tears(0, 0);
+            player = new Player();
+            damage = new Damage_up_items();
+            statup = new Allstatsup();
+            tumor = new TumorBoss();
+
+            spitter = new Spitters(1000, 400);
+            spitter2 = new Spitters(1000, 200);
+            spitter3 = new Spitters(1000, 600);
+
+            cancerousCell = new CancerousCell(1200, 400, 200);
+            cancerousCell2 = new CancerousCell(1000, 400, 200);
+            cancerousCell3 = new CancerousCell(1400, 400, 300);
+            cancerousCell4 = new CancerousCell(20, 20, 300);
+            cancerousCell5 = new CancerousCell(1800, 400, 500);
+            cancerousCell6 = new CancerousCell(1400, 400, 300);
+
+            Level = 1;
+        }
+
 
 
         public Game1()
@@ -180,6 +205,13 @@ namespace Nestad_Athor
                 Level = 8;
             }
 
+            // Press R to restart (only once per press, and not on the start screen)
+            if (Level != 0 && keyboardState.IsKeyDown(Keys.R) && previousKeyboardState.IsKeyUp(Keys.R))
+            {
+                Restart();
+            }
+            previousKeyboardState = keyboardState;
+
             // Call the appropriate level update method based on the current level
             switch (Level)
             {
@@ -230,8 +262,8 @@ namespace Nestad_Athor
                     Level1.Level1Drawn(this, spriteBatch, playerTexture, LevelWalls, player, cancerousCell, cancerousCellTexture, PlayerAttackTexture, Door);
                     break;
                 case 2:
-                    Level2.Level2Drawn(this, spriteBatch, playerTexture, PlayerAttackTexture, LevelWalls, player, cancerousCell2, cancerousCell3, cancerousCellTexture, 
-                        PlayerHitboxTexture, Door);
+                    Level2.Level2Drawn(this, spriteBatch, playerTexture, PlayerAttackTexture, LevelWalls, player, cancerousCell2, cancerousCell3, Door,
+                        cancerousCellTexture, PlayerHitboxTexture);
                     break;
                 case 3:
                     Level3.Level3Drawn(this, spriteBatch, playerTexture, LevelWalls, player, cancerousCell4, cancerousCell5, cancerousCell6, cancerousCellTexture, PlayerAttackTexture,

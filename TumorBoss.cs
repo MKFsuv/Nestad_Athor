@@ -129,7 +129,8 @@ namespace Nestad_Athor
                 tear.Update(deltaTime);
 
                 Rectangle tearHitbox = new Rectangle((int)tear.x - 10, (int)tear.y - 4, 20, 8);
-                if (tear.on && tearHitbox.Intersects(playerHitbox))
+                // Tears pass through the player while rolling (i-frames)
+                if (tear.on && tearHitbox.Intersects(playerHitbox) && !player.IsRolling)
                 {
                     player.Health -= 5f;
                     tear.on = false;
@@ -166,7 +167,8 @@ namespace Nestad_Athor
                 }
 
                 
-                if (ball.Hitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f)
+                // No damage while rolling (i-frames)
+                if (ball.Hitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f && !player.IsRolling)
                 {
                     player.Health -= 10;
                     player.hitCooldown = player.HitCooldownDuration;

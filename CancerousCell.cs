@@ -96,7 +96,8 @@ namespace Nestad_Athor
                 }
 
 
-                if (cancerousCellHitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f)
+                // No damage while rolling (i-frames)
+                if (cancerousCellHitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f && !player.IsRolling)
                 {
                     player.Health -= 10;
                     player.hitCooldown = player.HitCooldownDuration;

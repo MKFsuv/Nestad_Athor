@@ -33,6 +33,7 @@ namespace Nestad_Athor
         public bool IsRolling = false;
         public float rollTimer = 1f;
         public float rollCooldown = 0f;
+        public float RollCooldownDuration = 2f;
         public float rollDuration = 2;
         public float rollDistance = 200f;
         public Vector2 StartRollPos;
@@ -94,6 +95,11 @@ namespace Nestad_Athor
 
             spriteBatch.Draw(HealthBarTexture, new Rectangle(0, 0, 440, 60), Color.Black);
             spriteBatch.Draw(HealthBarTexture, new Rectangle(20, 20, (int)(player.Health * 4), 20), Color.Red);
+
+            // Roll charge bar (small, under the health bar): fills up as the roll cooldown runs out
+            float rollCharge = player.IsRolling ? 0f : 1f - MathHelper.Clamp(player.rollCooldown / player.RollCooldownDuration, 0f, 1f);
+            spriteBatch.Draw(HealthBarTexture, new Rectangle(0, 60, 220, 16), Color.Black);
+            spriteBatch.Draw(HealthBarTexture, new Rectangle(10, 64, (int)(200 * rollCharge), 8), Color.DeepSkyBlue);
 
             spriteBatch.End();
         }
@@ -300,7 +306,7 @@ namespace Nestad_Athor
                 else
                 {
                     player.StopRoll();
-                    player.rollCooldown = 2f;
+                    player.rollCooldown = player.RollCooldownDuration;
                 }
 
                 // Wall Clamp (so no noclip)
@@ -313,7 +319,7 @@ namespace Nestad_Athor
                     player.y = player.EndRollPos.Y;
 
                     player.IsRolling = false;
-                    player.rollCooldown = 2f;
+                    player.rollCooldown = player.RollCooldownDuration;
                 }
             }
 

@@ -100,7 +100,8 @@ namespace Nestad_Athor
                 tear.Update(deltaTime);
 
                 Rectangle tearHitbox = new Rectangle((int)tear.x - 10, (int)tear.y - 4, 20, 8);
-                if (tear.on && tearHitbox.Intersects(playerHitbox))
+                // Tears pass through the player while rolling (i-frames)
+                if (tear.on && tearHitbox.Intersects(playerHitbox) && !player.IsRolling)
                 {
                     player.Health -= 10;
                     tear.on = false;
