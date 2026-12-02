@@ -227,7 +227,7 @@ namespace Nestad_Athor
                 animation.Crop = new Rectangle(50, 39, 93, 79);
             }
 
-            spriteBatch.Begin();
+            spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
             Texture2D tearTex = game.TearsTexture;
             Vector2 tearOrigin = new Vector2(tearTex.Width / 2f, tearTex.Height / 2f);
