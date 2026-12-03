@@ -30,6 +30,8 @@ namespace Nestad_Athor
         public float dashTimer = 2;
         public float dashSpeed = 2000;
         public bool Alive = true;
+        public bool hitThisSwing = false;
+        public int DamageTakenMultiplier = 2;     // each sword hit does player.Damage x this
 
 
 
@@ -53,12 +55,15 @@ namespace Nestad_Athor
 
                 float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-                if (player.IsAttacking)
+                // Player's attack: one hit per swing
+                if (!player.IsAttacking)
                 {
-                    if (player.AttackHitbox.Intersects(cancerousCellHitbox))
-                    {
-                        cancerousCell.health -= player.Damage;
-                    }
+                    cancerousCell.hitThisSwing = false;
+                }
+                else if (!cancerousCell.hitThisSwing && player.AttackHits(cancerousCellHitbox))
+                {
+                    cancerousCell.health -= player.Damage * cancerousCell.DamageTakenMultiplier;
+                    cancerousCell.hitThisSwing = true;
                 }
 
 

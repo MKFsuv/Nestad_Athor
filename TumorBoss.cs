@@ -26,6 +26,7 @@ namespace Nestad_Athor
         public int health = 300;
         public bool hitThisSwing = false;
         public bool Alive = true;
+        public int DamageTakenMultiplier = 2;     // each sword hit does player.Damage x this
 
         // Tear attack
         public float shootTimer = 0;
@@ -63,9 +64,9 @@ namespace Nestad_Athor
                 {
                     hitThisSwing = false;
                 }
-                else if (!hitThisSwing && player.AttackHitbox.Intersects(Hitbox))
+                else if (!hitThisSwing && player.AttackHits(Hitbox))
                 {
-                    health -= 10;
+                    health -= player.Damage * DamageTakenMultiplier;
                     hitThisSwing = true;
                 }
 
@@ -262,4 +263,4 @@ namespace Nestad_Athor
             spriteBatch.End();
         }
     }
-}
+}

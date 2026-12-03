@@ -59,7 +59,7 @@ namespace Nestad_Athor
                 {
                     spitters.hitThisSwing = false;
                 }
-                else if (!spitters.hitThisSwing && player.AttackHitbox.Intersects(spittersHitbox))
+                else if (!spitters.hitThisSwing && player.AttackHits(spittersHitbox))
                 {
                     spitters.health -= player.Damage;
                     spitters.hitThisSwing = true;

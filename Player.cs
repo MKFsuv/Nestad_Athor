@@ -42,23 +42,93 @@ namespace Nestad_Athor
         public int Damage = 10;
         public bool hasPlayed = true;
 
-        public Rectangle AttackHitbox
-        {
-            get
-            {
-                int attackX = (int)(x + 25 + 100 * Math.Cos(rotation));
-                int attackY = (int)(y + 25 + 100 * Math.Sin(rotation));
+        // ---- Chemo sprite sheet animation ----
+        // The sheet is a grid of 48x48 frames, 4 per row. Each animation is 3 frames in a row,
+        // and these are the numbers of their first frames (counting left to right, top to bottom).
+        public int FrameSize = 48;
+        public int SheetColumns = 4;
+        public int SpriteScale = 2;          
 
-                return new Rectangle(
-                    attackX - 50,
-                    attackY - 7,
-                    100,
-                    15
-                );
+        public int WalkDown = 0, WalkUp = 3, WalkSide = 12;
+        const int IdleDown = 66, IdleUp = 69, IdleSide = 63;
+        public int AttackDown = 81, AttackUp = 84, AttackSide = 21;
+        public int Roll = 24;
+        public int Death = 60;
+        public int FramesPerAnimation = 3;
+
+        int animStart = IdleDown;
+        float animFps = 5f;
+        bool animLoops = true;
+        bool animPingPong = true;          
+        float animTimer = 0f;
+        int animStep = 0;
+        bool facingLeft = false;
+
+        
+        public const float AttackDuration = 0.5f;
+        const float SlashArc = MathHelper.Pi * 0.8f;    
+        const float SlashInner = 40f;                  
+        const float SlashOuter = 110f;
+        const float SlashRadius = 78f;                 // where the slash is drawn
+
+
+        float SlashProgress()
+        {
+            float t = MathHelper.Clamp(1f - attackTimer / AttackDuration, 0f, 1f);
+            float sweep = MathHelper.Clamp(t / 0.6f, 0f, 1f);
+            return 1f - (1f - sweep) * (1f - sweep) * (1f - sweep);
+        }
+
+        float SlashStartAngle => rotation - SlashArc / 2f;
+
+        // True if the slash has swept over any part of the target this swing
+        public bool AttackHits(Rectangle target)
+        {
+            if (!IsAttacking) return false;
+
+            Vector2 center = new Vector2(x + 25, y + 25);
+            float swept = SlashArc * SlashProgress();
+
+            for (float a = 0f; a <= swept + 0.001f; a += 0.1f)
+            {
+                Vector2 dir = new Vector2((float)Math.Cos(SlashStartAngle + a), (float)Math.Sin(SlashStartAngle + a));
+                for (float r = SlashInner; r <= SlashOuter; r += 14f)
+                {
+                    if (target.Contains(center + dir * r))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+       
+        void DrawSlash(SpriteBatch spriteBatch, Texture2D pixel)
+        {
+            Vector2 center = new Vector2(x + 25, y + 25);
+            float head = SlashArc * SlashProgress();
+            float trail = MathHelper.Pi * 0.55f;
+            float tail = Math.Max(0f, head - trail);
+
+            float t = 1f - attackTimer / AttackDuration;
+            float fade = t < 0.6f ? 1f : MathHelper.Clamp(1f - (t - 0.6f) / 0.4f, 0f, 1f);
+
+            const float step = 0.04f;
+            for (float a = tail; a <= head; a += step)
+            {
+                float k = MathHelper.Clamp((a - (head - trail)) / trail, 0f, 1f);  
+                float angle = SlashStartAngle + a;
+                Vector2 pos = center + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * SlashRadius;
+
+                float thickness = MathHelper.Lerp(3f, 38f, k);
+                float length = SlashRadius * step + 2f;
+                Color color = Color.Lerp(Color.OrangeRed, Color.White, k) * (fade * (0.25f + 0.75f * k));
+
+                spriteBatch.Draw(pixel, pos, null, color, angle + MathHelper.PiOver2,
+                    new Vector2(0.5f, 0.5f), new Vector2(length, thickness), SpriteEffects.None, 0f);
             }
         }
 
-        //Code that draws the player
+        
         public void PlayerDrawn(Game1 game, 
             SpriteBatch spriteBatch, 
             Texture2D playerAttackTexture, 
@@ -67,9 +137,24 @@ namespace Nestad_Athor
             Texture2D playerTexture, 
             Player player)
         {
-            spriteBatch.Begin();
+            
+            spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
-            spriteBatch.Draw(playerTexture, new Rectangle((int)player.x, (int)player.y, 50, 50), player.livingStatus);
+           
+            int frame = player.CurrentFrame();
+            Rectangle source = new Rectangle(
+                (frame % SheetColumns) * FrameSize,
+                (frame / SheetColumns) * FrameSize,
+                FrameSize,
+                FrameSize);
+            int drawSize = FrameSize * SpriteScale;
+            Rectangle destination = new Rectangle(
+                (int)player.x + 25 - drawSize / 2,
+                (int)player.y + 50 - 42 * SpriteScale,   
+                drawSize,
+                drawSize);
+            spriteBatch.Draw(game.ChemoSpriteSheet, destination, source, Color.White, 0f, Vector2.Zero,
+                player.facingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
 
             if (player.Health <= 0 && hasPlayed == true) //play audio when dead
             {
@@ -80,26 +165,27 @@ namespace Nestad_Athor
 
             if (player.IsAttacking)
             {
-                spriteBatch.Draw(
-                    playerAttackTexture,
-                    new Vector2(
-                        player.x + 25 + 100 * (float)Math.Cos(player.rotation),
-                        player.y + 25 + 100 * (float)Math.Sin(player.rotation)),
-                    null,
-                    player.livingStatus, //This is color btw
-                    player.rotation,
-                    new Vector2(0.5f, 0.5f),
-                    new Vector2(100f, 15f),
-                    SpriteEffects.None, 0f);
+                player.DrawSlash(spriteBatch, HealthBarTexture);
             }
 
             spriteBatch.Draw(HealthBarTexture, new Rectangle(0, 0, 440, 60), Color.Black);
             spriteBatch.Draw(HealthBarTexture, new Rectangle(20, 20, (int)(player.Health * 4), 20), Color.Red);
 
-            // Roll charge bar (small, under the health bar): fills up as the roll cooldown runs out
+        
             float rollCharge = player.IsRolling ? 0f : 1f - MathHelper.Clamp(player.rollCooldown / player.RollCooldownDuration, 0f, 1f);
             spriteBatch.Draw(HealthBarTexture, new Rectangle(0, 60, 220, 16), Color.Black);
             spriteBatch.Draw(HealthBarTexture, new Rectangle(10, 64, (int)(200 * rollCharge), 8), Color.DeepSkyBlue);
+
+           
+            float attackCharge;
+            if (player.IsAttacking)
+                attackCharge = 0f;
+            else if (player.playerAttackCooldown <= 0f)
+                attackCharge = 1f;
+            else
+                attackCharge = MathHelper.Clamp(player.attackCooldown / player.playerAttackCooldown, 0f, 1f);
+            spriteBatch.Draw(HealthBarTexture, new Rectangle(0, 76, 220, 16), Color.Black);
+            spriteBatch.Draw(HealthBarTexture, new Rectangle(10, 80, (int)(200 * attackCharge), 8), Color.Gold);
 
             spriteBatch.End();
         }
@@ -121,6 +207,9 @@ namespace Nestad_Athor
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             KeyboardState keyboard = Keyboard.GetState();
 
+            float startX = player.x;
+            float startY = player.y;
+
             //level cooldown (i did this to make it less buggier)
             if (LevelTransitionCooldown > 0f)
             {
@@ -134,34 +223,6 @@ namespace Nestad_Athor
             }
 
 
-
-            bool AttackHits(Player p, Rectangle target)
-            {
-                if (!p.IsAttacking) return false;
-
-                Vector2 center = new Vector2(p.x + 25, p.y + 25);
-                Vector2 dir = new Vector2((float)Math.Cos(p.rotation), (float)Math.Sin(p.rotation));
-
-                Rectangle t = target;
-                t.Inflate(8, 8);
-
-                for (int i = 0; i <= 10; i++)
-                {
-                    Vector2 point = center + dir * (50 + i * 10);
-                    if (t.Contains(point))
-                        return true;
-                }
-                return false;
-            }
-
-            if (!player.IsAttacking)
-                hasHitThisSwing = false;
-
-            if (!hasHitThisSwing && AttackHits(player, cancerousCellHitbox))
-            {
-                cancerousCell.health -= 10;
-                hasHitThisSwing = true;
-            }
 
             if (player.hitCooldown > 0f)
                 player.hitCooldown -= deltaTime;
@@ -234,7 +295,7 @@ namespace Nestad_Athor
                attackCooldown >= playerAttackCooldown)
             {
                 player.IsAttacking = true;
-                player.attackTimer = 0.5f;
+                player.attackTimer = AttackDuration;
             }
 
             if (player.IsAttacking)
@@ -339,6 +400,87 @@ namespace Nestad_Athor
             );
 
             player.prevMouseState = mouse;
+
+            bool moved = player.x != startX || player.y != startY;
+            player.UpdateAnimation(deltaTime, moved);
+        }
+
+        // Picks which animation to play and moves it forward in time
+        void UpdateAnimation(float deltaTime, bool moved)
+        {
+            // Face the mouse: up, down, or sideways (left is the right-facing frames flipped)
+            bool facingUp = rotation < -MathHelper.PiOver4 && rotation > -3 * MathHelper.PiOver4;
+            bool facingDown = rotation > MathHelper.PiOver4 && rotation < 3 * MathHelper.PiOver4;
+            facingLeft = Math.Abs(rotation) > MathHelper.PiOver2;
+
+            if (Health <= 0)
+            {
+                SetAnimation(Death, 8f, false, false);
+            }
+            else if (IsRolling)
+            {
+                // Roll frames follow the roll's progress so they always line up with the dash
+                SetAnimation(Roll, 0f, false, false);
+                facingLeft = EndRollPos.X < StartRollPos.X;
+                animStep = Math.Min(FramesPerAnimation - 1, (int)(rollTimer * FramesPerAnimation));
+                return;
+            }
+            else if (IsAttacking)
+            {
+                // 3 frames over the 0.5 second swing
+                SetAnimation(facingUp ? AttackUp : facingDown ? AttackDown : AttackSide, 6f, false, false);
+            }
+            else if (moved)
+            {
+                SetAnimation(facingUp ? WalkUp : facingDown ? WalkDown : WalkSide, 10f, true, true);
+            }
+            else
+            {
+                SetAnimation(facingUp ? IdleUp : facingDown ? IdleDown : IdleSide, 9f, true, true);
+            }
+
+            animTimer += deltaTime;
+            float frameTime = 1f / animFps;
+            int steps = animPingPong ? FramesPerAnimation * 2 - 2 : FramesPerAnimation;
+
+            while (animTimer >= frameTime)
+            {
+                animTimer -= frameTime;
+
+                if (animLoops)
+                    animStep = (animStep + 1) % steps;
+                else
+                    animStep = Math.Min(animStep + 1, FramesPerAnimation - 1);   // hold the last frame
+            }
+        }
+
+        // Switches animation, starting from its first frame only when it actually changes
+        void SetAnimation(int start, float fps, bool loops, bool pingPong)
+        {
+            if (animStart != start)
+            {
+                // Walk and idle of the same direction carry on from the same step so switching is seamless
+                bool keepStep = loops && animLoops;
+                animStart = start;
+                if (!keepStep)
+                {
+                    animStep = 0;
+                    animTimer = 0f;
+                }
+            }
+
+            animFps = fps;
+            animLoops = loops;
+            animPingPong = pingPong;
+        }
+
+        // The sheet frame number to draw right now
+        int CurrentFrame()
+        {
+            int step = animStep;
+            if (animPingPong && step >= FramesPerAnimation)
+                step = FramesPerAnimation * 2 - 2 - step;   // 3 -> 1 on the way back
+            return animStart + step;
         }
 
         //function to stop rolling (ayden use this whenever u want the player not being able to roll)

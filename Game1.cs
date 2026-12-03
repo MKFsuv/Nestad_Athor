@@ -48,6 +48,7 @@ namespace Nestad_Athor
         Texture2D PlayerHitboxTexture;
         public Texture2D SpittersTexture;
         public Texture2D TearsTexture;
+        public Texture2D ChemoSpriteSheet;
         public Texture2D HealthBarTexture;
         public Texture2D EnemyHealthBarTexture;
         public SpriteFont StartScreenText;
@@ -133,6 +134,8 @@ namespace Nestad_Athor
             loadingScreenTexture = Content.Load<Texture2D>("LoadingScreen//LoadingScreen");
 
             TearsTexture = Content.Load<Texture2D>("Assets//Tear");
+
+            ChemoSpriteSheet = Content.Load<Texture2D>("Chemo/sprites/Chemospritesheet");
 
             HealthBarTexture = new Texture2D(GraphicsDevice, 1, 1);
             HealthBarTexture.SetData(new[] { Color.White });
