@@ -71,7 +71,7 @@ namespace Nestad_Athor
 
         public AnimatedTexture animation;
 
-        public void TumorBossLogic(GameTime gameTime, Player player, SoundEffect minigun, SoundEffect minigunEnd)
+        public void TumorBossLogic(GameTime gameTime, Player player)
         {
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             Rectangle playerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
@@ -173,7 +173,7 @@ namespace Nestad_Athor
             {
                 ball.Position += ball.Velocity * deltaTime;
 
-                // Same wall limits as the player: x 19 to 1780, y 19 to 1060
+                
                 if (ball.Position.X < 19)
                 {
                     ball.Position.X = 19;
@@ -218,7 +218,8 @@ namespace Nestad_Athor
             smashPhase = SmashPhase.Windup;
             smashTimer = 0f;
 
-            // Lock on to where the player is now, so they can dodge during the wind-up.
+            // Lock on to where the player is now, so they can dodge during the wind
+            // up.
             // Keep the whole boss inside the room walls (x 19 to 1780, y 19 to 1060).
             float targetX = player.x + 25 - Size / 2f;
             float targetY = player.y + 25 - Size / 2f;
@@ -236,7 +237,7 @@ namespace Nestad_Athor
             {
                 case SmashPhase.Windup:
                     {
-                        // Shake harder and harder as the smash is about to happen
+                        // shake the boss a bit while winding up, so the player knows it's coming
                         float p = smashTimer / SmashWindupTime;
                         float strength = 2f + 10f * p;
                         shakeOffset = new Vector2(
@@ -254,7 +255,7 @@ namespace Nestad_Athor
 
                 case SmashPhase.Lunge:
                     {
-                        // Speeds up as it goes, so it slams in
+                        // Speeds up a it slams in the player (?) IDK what i am typeing leave me alone
                         float p = MathHelper.Clamp(smashTimer / SmashLungeTime, 0f, 1f);
                         Vector2 pos = Vector2.Lerp(smashFrom, smashTarget, p * p);
                         x = pos.X;
@@ -291,7 +292,7 @@ namespace Nestad_Athor
 
                 case SmashPhase.Return:
                     {
-                        // Glide smoothly back to the middle (slow start, slow finish)
+                        // move smoothly back to the middle x
                         float p = MathHelper.Clamp(smashTimer / SmashReturnTime, 0f, 1f);
                         float eased = p * p * (3f - 2f * p);
                         Vector2 pos = Vector2.Lerp(smashFrom, home, eased);
@@ -310,7 +311,7 @@ namespace Nestad_Athor
 
         void HurtPlayerOnContact(Player player, Rectangle playerHitbox)
         {
-            // Slightly smaller than the drawn boss so near misses don't count
+            // Dont change the size i put it like that for a reason
             Rectangle body = Hitbox;
             body.Inflate(-25, -25);
 

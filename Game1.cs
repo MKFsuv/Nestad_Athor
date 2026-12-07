@@ -37,6 +37,7 @@ namespace Nestad_Athor
         public Texture2D TearTexture;
         SpriteBatch spriteBatch;
         Texture2D LevelWalls;
+        public Texture2D FloorTexture;
         public Texture2D tumorBossTexture;
         public Texture2D StatupItem;
         Texture2D playerTexture;
@@ -124,6 +125,7 @@ namespace Nestad_Athor
             cancerousCellTexture = Content.Load<Texture2D>("BadGuys//CancerousCell");
 
             LevelWalls = Content.Load<Texture2D>("Assets//Wall");
+            FloorTexture = Content.Load<Texture2D>("Assets//Floor");
 
             Door = new Texture2D(GraphicsDevice, 1, 1);
             Door.SetData(new[] { Color.White });
@@ -239,7 +241,7 @@ namespace Nestad_Athor
                     Level7.Level7Update(this, gameTime, player, cancerousCell, statup);
                     break;
                 case 8:
-                    Level8.Level8Update(this, gameTime, player, cancerousCell, damage, tumor, minigun, minigunEnd);
+                    Level8.Level8Update(this, gameTime, player, cancerousCell, damage, tumor);
                     break;
             }
 
