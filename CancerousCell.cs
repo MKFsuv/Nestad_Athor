@@ -32,6 +32,7 @@ namespace Nestad_Athor
         public bool Alive = true;
         public bool hitThisSwing = false;
         public int DamageTakenMultiplier = 2;     // each sword hit does player.Damage x this
+        public AnimatedTexture animation;
 
 
 
@@ -55,6 +56,7 @@ namespace Nestad_Athor
 
                 float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
+                cancerousCell.animation?.Update(deltaTime);
                 // Player's attack: one hit per swing
                 if (!player.IsAttacking)
                 {
@@ -119,9 +121,13 @@ namespace Nestad_Athor
             spriteBatch.Begin();
 
              spriteBatch.Draw(game.EnemyHealthBarTexture, new Rectangle((int)cancerousCell.x, (int)cancerousCell.y - 21, 102, 12), Color.Black);
+            if (cancerousCell.animation == null)
+                cancerousCell.animation = new AnimatedTexture(game.cancerousCellTexture, 3, 8f);
+            cancerousCell.animation.Draw(spriteBatch, new Rectangle((int)cancerousCell.x, (int)cancerousCell.y, 100, 100), Color.White);
+
             spriteBatch.Draw(game.EnemyHealthBarTexture, new Rectangle((int)cancerousCell.x + 1, (int)cancerousCell.y - 20, (int)cancerousCell.health, 10), Color.Red);
 
-            spriteBatch.Draw(game.cancerousCellTexture, new Rectangle((int)cancerousCell.x, (int)cancerousCell.y, 100, 100), Color.Red);
+      
 
             spriteBatch.End();
         }

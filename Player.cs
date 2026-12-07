@@ -25,6 +25,7 @@ namespace Nestad_Athor
         public float attackTimer = 1f;
         public float attackCooldown = 5f;
         public float playerAttackCooldown = 1f;
+        public float MaxHealth = 100f;
         public float Health = 100f;
         public Color livingStatus = Color.Gold;
         public float hitCooldown = 3f;

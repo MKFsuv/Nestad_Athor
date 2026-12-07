@@ -122,7 +122,7 @@ namespace Nestad_Athor
             StatupItem = new Texture2D(GraphicsDevice, 1, 1);
             StatupItem.SetData(new[] { Color.White });
 
-            cancerousCellTexture = Content.Load<Texture2D>("BadGuys//CancerousCell");
+            cancerousCellTexture = Content.Load<Texture2D>("BadGuys//CancerousCell//CCspritesheet");
 
             LevelWalls = Content.Load<Texture2D>("Assets//Wall");
             FloorTexture = Content.Load<Texture2D>("Assets//Floor");

@@ -1,10 +1,11 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Nestad_Athor.Items
 {
@@ -24,7 +25,7 @@ namespace Nestad_Athor.Items
 
             Rectangle ItemHitbox = new Rectangle(1000, 500, 30, 30);
 
-            if (playerHitbox.Intersects(ItemHitbox))
+            if (playerHitbox.Intersects(ItemHitbox) && statup.ItemPickedUp == false)
             {
 
                 player.Damage += 10;
