@@ -15,7 +15,7 @@ namespace Nestad_Athor
     public class Player
     {
         //Variables that are used for the player
-        public float speed = 600;
+        public float speed = 450;
         public float x = 900;
         public float y = 540;
         public float rotation;

@@ -27,11 +27,11 @@ namespace Nestad_Athor.Items
 
             Rectangle ItemHitbox = new Rectangle(1000, 500, 30, 30);
 
-            if (playerHitbox.Intersects(ItemHitbox))
+            if (playerHitbox.Intersects(ItemHitbox) && damage.ItemPickedUp == false)
             {
 
                 player.Damage += 10;
-                player.Health = 100;
+                player.Health += 25;
                 damage.ItemPickedUp = true;
 
             }
