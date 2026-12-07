@@ -27,9 +27,9 @@ namespace Nestad_Athor
         
         CancerousCell cancerousCell = new CancerousCell(1200, 400, 200);
         CancerousCell cancerousCell2 = new CancerousCell(1000, 400, 200);
-        CancerousCell cancerousCell3 = new CancerousCell(1400, 400, 300);
+        CancerousCell cancerousCell3 = new CancerousCell(1400, 400, 200);
         CancerousCell cancerousCell4 = new CancerousCell(20, 20, 300);
-        CancerousCell cancerousCell5 = new CancerousCell(1800, 400, 500);
+        CancerousCell cancerousCell5 = new CancerousCell(1800, 400, 200);
         CancerousCell cancerousCell6 = new CancerousCell(1400, 400, 300);
 
         private GraphicsDeviceManager _graphics;
