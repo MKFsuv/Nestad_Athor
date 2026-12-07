@@ -40,10 +40,29 @@ namespace Nestad_Athor
         public float BallLifetime = 8f;         
         public int BallCount = 8;
 
+        // Smash attack: wind up, slam to where the player was, pause, glide back to the middle
+        enum SmashPhase { None, Windup, Lunge, Land, Return }
+        SmashPhase smashPhase = SmashPhase.None;
+        float smashTimer = 0f;
+        Vector2 smashFrom;
+        Vector2 smashTarget;
+        Vector2 home;                              // the middle spot the boss returns to
+        Vector2 shakeOffset = Vector2.Zero;        // only changes where it's drawn, not the hitbox
+        public float SmashWindupTime = 0.7f;
+        public float SmashLungeTime = 0.35f;
+        public float SmashLandTime = 0.5f;
+        public float SmashReturnTime = 1.2f;
+        public float SmashDamage = 20f;
+
         // Attack scheduling
-        public float AttackDelay = 2f;           
-        float attackCooldown = 2f;              
+        public float AttackDelay = 2f;
+        float attackCooldown = 2f;
         Random random = new Random();
+
+        public TumorBoss()
+        {
+            home = new Vector2(x, y);
+        }
 
         public List<Tears> tearList = new List<Tears>();
         public List<BouncingBall> balls = new List<BouncingBall>();
@@ -82,8 +101,12 @@ namespace Nestad_Athor
             {
                 animation?.Update(deltaTime);
 
+                if (smashPhase != SmashPhase.None)
+                {
+                    UpdateSmash(deltaTime, player, playerHitbox);
+                }
                 // Tear shoots
-                if (tearAttackTimeLeft > 0f)
+                else if (tearAttackTimeLeft > 0f)
                 {
                     tearAttackTimeLeft -= deltaTime;
 
@@ -108,17 +131,23 @@ namespace Nestad_Athor
 
                     if (attackCooldown <= 0f)
                     {
-                        if (random.Next(2) == 0)
+                        int attack = random.Next(3);
+                        if (attack == 0)
                         {
                             // Attack 1: tear shotss
                             tearAttackTimeLeft = TearAttackDuration;
                             shootTimer = 0f;
                         }
-                        else
+                        else if (attack == 1)
                         {
                             // Attack 2: bouncing balls
                             SpawnBalls();
                             attackCooldown = AttackDelay;
+                        }
+                        else
+                        {
+                            // Attack 3: smash toward the player
+                            StartSmash(player);
                         }
                     }
                 }
@@ -168,7 +197,7 @@ namespace Nestad_Athor
                 }
 
                 
-                // No damage while rolling (i-frames)
+               
                 if (ball.Hitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f && !player.IsRolling)
                 {
                     player.Health -= 10;
@@ -182,6 +211,114 @@ namespace Nestad_Athor
                 }
             }   
             balls.RemoveAll(b => !b.on);
+        }
+
+        void StartSmash(Player player)
+        {
+            smashPhase = SmashPhase.Windup;
+            smashTimer = 0f;
+
+            // Lock on to where the player is now, so they can dodge during the wind-up.
+            // Keep the whole boss inside the room walls (x 19 to 1780, y 19 to 1060).
+            float targetX = player.x + 25 - Size / 2f;
+            float targetY = player.y + 25 - Size / 2f;
+            smashTarget = new Vector2(
+                MathHelper.Clamp(targetX, 19, 1780 - Size),
+                MathHelper.Clamp(targetY, 19, 1060 - Size));
+        }
+
+        void UpdateSmash(float deltaTime, Player player, Rectangle playerHitbox)
+        {
+            smashTimer += deltaTime;
+            shakeOffset = Vector2.Zero;
+
+            switch (smashPhase)
+            {
+                case SmashPhase.Windup:
+                    {
+                        // Shake harder and harder as the smash is about to happen
+                        float p = smashTimer / SmashWindupTime;
+                        float strength = 2f + 10f * p;
+                        shakeOffset = new Vector2(
+                            (float)(random.NextDouble() * 2 - 1) * strength,
+                            (float)(random.NextDouble() * 2 - 1) * strength);
+
+                        if (smashTimer >= SmashWindupTime)
+                        {
+                            smashPhase = SmashPhase.Lunge;
+                            smashTimer = 0f;
+                            smashFrom = new Vector2(x, y);
+                        }
+                        break;
+                    }
+
+                case SmashPhase.Lunge:
+                    {
+                        // Speeds up as it goes, so it slams in
+                        float p = MathHelper.Clamp(smashTimer / SmashLungeTime, 0f, 1f);
+                        Vector2 pos = Vector2.Lerp(smashFrom, smashTarget, p * p);
+                        x = pos.X;
+                        y = pos.Y;
+
+                        HurtPlayerOnContact(player, playerHitbox);
+
+                        if (p >= 1f)
+                        {
+                            smashPhase = SmashPhase.Land;
+                            smashTimer = 0f;
+                        }
+                        break;
+                    }
+
+                case SmashPhase.Land:
+                    {
+                        // Short rumble on impact
+                        float strength = 8f * (1f - smashTimer / SmashLandTime);
+                        shakeOffset = new Vector2(
+                            (float)(random.NextDouble() * 2 - 1) * strength,
+                            (float)(random.NextDouble() * 2 - 1) * strength);
+
+                        HurtPlayerOnContact(player, playerHitbox);
+
+                        if (smashTimer >= SmashLandTime)
+                        {
+                            smashPhase = SmashPhase.Return;
+                            smashTimer = 0f;
+                            smashFrom = new Vector2(x, y);
+                        }
+                        break;
+                    }
+
+                case SmashPhase.Return:
+                    {
+                        // Glide smoothly back to the middle (slow start, slow finish)
+                        float p = MathHelper.Clamp(smashTimer / SmashReturnTime, 0f, 1f);
+                        float eased = p * p * (3f - 2f * p);
+                        Vector2 pos = Vector2.Lerp(smashFrom, home, eased);
+                        x = pos.X;
+                        y = pos.Y;
+
+                        if (p >= 1f)
+                        {
+                            smashPhase = SmashPhase.None;
+                            attackCooldown = AttackDelay;
+                        }
+                        break;
+                    }
+            }
+        }
+
+        void HurtPlayerOnContact(Player player, Rectangle playerHitbox)
+        {
+            // Slightly smaller than the drawn boss so near misses don't count
+            Rectangle body = Hitbox;
+            body.Inflate(-25, -25);
+
+            if (body.Intersects(playerHitbox) && player.hitCooldown <= 0f && !player.IsRolling)
+            {
+                player.Health -= SmashDamage;
+                player.hitCooldown = player.HitCooldownDuration;
+            }
         }
 
         void FireTear(Player player)
@@ -249,7 +386,17 @@ namespace Nestad_Athor
 
             if (Alive)
             {
-                animation.Draw(spriteBatch, Hitbox, Color.White);
+                // Flash red while winding up a smash so the player knows it's coming
+                Color bossColor = Color.White;
+                if (smashPhase == SmashPhase.Windup)
+                {
+                    float pulse = (float)(Math.Sin(smashTimer * 30f) * 0.5 + 0.5);
+                    bossColor = Color.Lerp(Color.White, Color.Red, 0.3f + 0.5f * pulse);
+                }
+
+                Rectangle drawRect = Hitbox;
+                drawRect.Offset((int)shakeOffset.X, (int)shakeOffset.Y);
+                animation.Draw(spriteBatch, drawRect, bossColor);
 
                 float percent = MathHelper.Clamp((float)health / maxHealth, 0f, 1f);
                 int barWidth = Size;

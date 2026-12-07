@@ -136,7 +136,6 @@ namespace Nestad_Athor
             TearsTexture = Content.Load<Texture2D>("Assets//Tear");
 
             ChemoSpriteSheet = Content.Load<Texture2D>("Chemo/sprites/Chemospritesheet");
-
             HealthBarTexture = new Texture2D(GraphicsDevice, 1, 1);
             HealthBarTexture.SetData(new[] { Color.White });
 

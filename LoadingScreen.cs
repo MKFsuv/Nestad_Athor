@@ -42,13 +42,12 @@ namespace Nestad_Athor
             "╚═╝     ╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝    ╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚══════╝╚═╝  ╚═╝       ╚═╝    ╚═════╝     ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝",
         };
 
-        // Draws the banner one character cell at a time with a 1x1 white texture,
-        // centered across the screen. Blocks are solid, the box lines are a thin dark outline.
+       
         static void DrawBanner(SpriteBatch spriteBatch, Texture2D pixel, int top)
         {
             int columns = Banner.Max(line => line.Length);
-            int cellWidth = (1800 - 60) / columns;   // fit the screen width with a little margin
-            int cellHeight = cellWidth * 2;          // text characters are about twice as tall as wide
+            int cellWidth = (1800 - 60) / columns;  
+            int cellHeight = cellWidth * 2;          
             int left = (1800 - columns * cellWidth) / 2;
             int thickness = Math.Max(2, cellWidth / 4);
 
@@ -64,7 +63,7 @@ namespace Nestad_Athor
                     int midX = x + (cellWidth - thickness) / 2;
                     int midY = y + (cellHeight - thickness) / 2;
 
-                    // Pieces of a box-drawing character, from the middle of the cell outwards
+                
                     Rectangle toLeft = new Rectangle(x, midY, midX - x + thickness, thickness);
                     Rectangle toRight = new Rectangle(midX, midY, x + cellWidth - midX, thickness);
                     Rectangle up = new Rectangle(midX, y, thickness, midY - y + thickness);

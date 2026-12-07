@@ -58,11 +58,24 @@ namespace Nestad_Athor
 
         int animStart = IdleDown;
         float animFps = 5f;
-        bool animLoops = true;
+        bool animateLoops = true;
         bool animPingPong = true;          
         float animTimer = 0f;
         int animStep = 0;
         bool facingLeft = false;
+
+        // Which way each side-view animation is drawn in the sheet. Walk and idle side frames
+        // face left; the side attack and roll frames face right. The sprite is flipped only when
+        // Chemo should face the other way from how the frames are drawn.
+        bool AnimationDrawnFacingLeft()
+        {
+            return animStart == WalkSide || animStart == IdleSide;
+        }
+
+        bool ShouldFlip()
+        {
+            return facingLeft != AnimationDrawnFacingLeft();
+        }
 
         
         public const float AttackDuration = 0.5f;
@@ -115,7 +128,7 @@ namespace Nestad_Athor
             const float step = 0.04f;
             for (float a = tail; a <= head; a += step)
             {
-                float k = MathHelper.Clamp((a - (head - trail)) / trail, 0f, 1f);  
+                float k = MathHelper.Clamp((a - (head - trail)) / trail, 0f, 1f);
                 float angle = SlashStartAngle + a;
                 Vector2 pos = center + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * SlashRadius;
 
@@ -154,7 +167,7 @@ namespace Nestad_Athor
                 drawSize,
                 drawSize);
             spriteBatch.Draw(game.ChemoSpriteSheet, destination, source, Color.White, 0f, Vector2.Zero,
-                player.facingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+                player.ShouldFlip() ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
 
             if (player.Health <= 0 && hasPlayed == true) //play audio when dead
             {
@@ -312,7 +325,7 @@ namespace Nestad_Athor
             {
                 player.attackCooldown += deltaTime;
             }
-            // Start roll (self explanatory)
+           
             if (mouse.RightButton == ButtonState.Pressed &&
                 player.prevMouseState.RightButton == ButtonState.Released &&
                 !player.IsRolling &&
@@ -447,20 +460,20 @@ namespace Nestad_Athor
             {
                 animTimer -= frameTime;
 
-                if (animLoops)
+                if (animateLoops)
                     animStep = (animStep + 1) % steps;
                 else
-                    animStep = Math.Min(animStep + 1, FramesPerAnimation - 1);   // hold the last frame
+                    animStep = Math.Min(animStep + 1, FramesPerAnimation - 1);   
             }
         }
 
-        // Switches animation, starting from its first frame only when it actually changes
+      
         void SetAnimation(int start, float fps, bool loops, bool pingPong)
         {
             if (animStart != start)
             {
-                // Walk and idle of the same direction carry on from the same step so switching is seamless
-                bool keepStep = loops && animLoops;
+                
+                bool keepStep = loops && animateLoops;
                 animStart = start;
                 if (!keepStep)
                 {
@@ -470,7 +483,7 @@ namespace Nestad_Athor
             }
 
             animFps = fps;
-            animLoops = loops;
+            animateLoops = loops;
             animPingPong = pingPong;
         }
 
