@@ -78,8 +78,9 @@ namespace Nestad_Athor
             spriteBatch.Draw(LevelWalls, new Rectangle(1800, 0, 1080, 20), null, Color.DarkRed, rot, Vector2.Zero, SpriteEffects.None, 0f);
 
             //Door
-            spriteBatch.Draw(Door, new Rectangle(0, 270, 21, 540), Color.MediumVioletRed);
-            spriteBatch.Draw(Door, new Rectangle(1779, 270, 21, 540), Color.MediumVioletRed);
+            // No enemies in this room, so the doors are always there
+            spriteBatch.Draw(Door, new Rectangle(21, 270, 540, 21), null, Color.White, rot, Vector2.Zero, SpriteEffects.FlipVertically, 0f);
+            spriteBatch.Draw(Door, new Rectangle(1800, 270, 540, 21), null, Color.White, rot, Vector2.Zero, SpriteEffects.None, 0f);
 
             spriteBatch.End();
 

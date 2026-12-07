@@ -79,10 +79,11 @@ namespace Nestad_Athor
             spriteBatch.Draw(LevelWalls, new Rectangle(1800, 0, 1080, 20), null, Color.DarkRed, rot, Vector2.Zero, SpriteEffects.None, 0f);
 
             //Door
-            // Locked doors are darker until every enemy in the room is dead
-            Color doorColor = (!tumor.Alive) ? Color.MediumVioletRed : Color.Lerp(Color.MediumVioletRed, Color.Black, 0.6f);
-
-            spriteBatch.Draw(Door, new Rectangle(0, 270, 21, 540), doorColor);
+            // The door only appears once the boss is dead
+            if (!tumor.Alive)
+            {
+                spriteBatch.Draw(Door, new Rectangle(21, 270, 540, 21), null, Color.White, rot, Vector2.Zero, SpriteEffects.FlipVertically, 0f);
+            }
 
             spriteBatch.End();
 

@@ -278,21 +278,24 @@ namespace Nestad_Athor
                     }
 
                     // Vertical movement
-                    float oldY = player.y;
-
+                    // Snaps right up against the wall (like left/right) so the top and bottom doors can be reached
                     if (keyboard.IsKeyDown(Keys.W))
+                    {
                         player.y -= player.speed * deltaTime;
 
+                        if (player.y < 19)
+                            player.y = 19;
+                    }
+
                     if (keyboard.IsKeyDown(Keys.S))
+                    {
                         player.y += player.speed * deltaTime;
 
-                    playerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
-
-                    if (playerHitbox.Intersects(topWall) ||
-                        playerHitbox.Intersects(bottomWall))
-                    {
-                        player.y = oldY;
+                        if (player.y + 50 > 1060)
+                            player.y = 1010;
                     }
+
+                    playerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
                 }
             }
 

@@ -72,8 +72,6 @@ namespace Nestad_Athor
             // Locked doors are darker until every enemy in the room is dead
 
 
-
-
             spriteBatch.End();
 
             player.PlayerDrawn(game,

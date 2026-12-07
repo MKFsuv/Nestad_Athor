@@ -127,8 +127,7 @@ namespace Nestad_Athor
             LevelWalls = Content.Load<Texture2D>("Assets//Wall");
             FloorTexture = Content.Load<Texture2D>("Assets//Floor");
 
-            Door = new Texture2D(GraphicsDevice, 1, 1);
-            Door.SetData(new[] { Color.White });
+            Door = Content.Load<Texture2D>("Assets//Door");
 
             PlayerAttackTexture = new Texture2D(GraphicsDevice, 1, 1);
             PlayerAttackTexture.SetData(new[] { Color.White });
