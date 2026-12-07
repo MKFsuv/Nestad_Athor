@@ -255,7 +255,7 @@ namespace Nestad_Athor
                 if (!player.IsRolling)
                 {
                     //Horizontal movement
-                    if (keyboard.IsKeyDown(Keys.A))
+                    if (keyboard.IsKeyDown(Keys.A) || keyboard.IsKeyDown(Keys.Left))
                     {
                         player.x -= player.speed * deltaTime;
 
@@ -263,7 +263,7 @@ namespace Nestad_Athor
                             player.x = 19;
                     }
 
-                    if (keyboard.IsKeyDown(Keys.D))
+                    if (keyboard.IsKeyDown(Keys.D) || keyboard.IsKeyDown(Keys.Right))
                     {
                         player.x += player.speed * deltaTime;
 
@@ -279,7 +279,7 @@ namespace Nestad_Athor
 
                     // Vertical movement
                     // Snaps right up against the wall (like left/right) so the top and bottom doors can be reached
-                    if (keyboard.IsKeyDown(Keys.W))
+                    if (keyboard.IsKeyDown(Keys.W) || keyboard.IsKeyDown(Keys.Up))
                     {
                         player.y -= player.speed * deltaTime;
 
@@ -287,7 +287,7 @@ namespace Nestad_Athor
                             player.y = 19;
                     }
 
-                    if (keyboard.IsKeyDown(Keys.S))
+                    if (keyboard.IsKeyDown(Keys.S) || keyboard.IsKeyDown(Keys.Down))
                     {
                         player.y += player.speed * deltaTime;
 
