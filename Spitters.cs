@@ -115,13 +115,14 @@ namespace Nestad_Athor
             SpriteBatch spriteBatch, 
             Texture2D spittersTexture, 
             Spitters spitters, 
-            Tears tears)
+            Tears tears,
+            Texture2D EnemyHealthBarTexture)
 
         {
             spriteBatch.Begin();
 
-            spriteBatch.Draw(game.EnemyHealthBarTexture, new Rectangle((int)spitters.x, (int)spitters.y - 21, 102, 12), Color.Black);
-            spriteBatch.Draw(game.EnemyHealthBarTexture, new Rectangle((int)spitters.x + 1, (int)spitters.y - 20, (int)spitters.health * 5, 10), Color.Red);
+            spriteBatch.Draw(EnemyHealthBarTexture, new Rectangle((int)spitters.x, (int)spitters.y - 21, 102, 12), Color.Black);
+            spriteBatch.Draw(EnemyHealthBarTexture, new Rectangle((int)spitters.x + 1, (int)spitters.y - 20, (int)spitters.health * 5, 10), Color.Red);
 
             spriteBatch.Draw(spittersTexture, new Rectangle((int)spitters.x, (int)spitters.y, 100, 100), Color.Green);
 

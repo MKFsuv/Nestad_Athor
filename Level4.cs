@@ -84,7 +84,7 @@ namespace Nestad_Athor
 
             spriteBatch.End();
 
-            Spitters.SpittersDrawn(game, spriteBatch, game.SpittersTexture, spitter, tears);
+            Spitters.SpittersDrawn(game, spriteBatch, game.SpittersTexture, spitter, tears, game.EnemyHealthBarTexture);
 
             player.PlayerDrawn(game, 
                 spriteBatch, 
