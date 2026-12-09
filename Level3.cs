@@ -101,6 +101,7 @@ namespace Nestad_Athor
                 spriteBatch, 
                 playerTexture, 
                 game.chemoDead, 
+                game.swordSlash,
                 game.HealthBarTexture, 
                 PlayerAttackTexture, 
                 player);

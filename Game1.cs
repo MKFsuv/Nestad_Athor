@@ -55,6 +55,7 @@ namespace Nestad_Athor
         public SpriteFont StartScreenText;
         public Texture2D chunkofflesh;
         public SoundEffect chemoDead;
+        public SoundEffect swordSlash;
         public SoundEffect minigun;
         public SoundEffectInstance _minigun;
         public SoundEffect minigunEnd;
@@ -111,6 +112,7 @@ namespace Nestad_Athor
 
             //Area for sounds 
            chemoDead = Content.Load<SoundEffect>("Chemo//SFX//chemoDeath");
+           swordSlash = Content.Load<SoundEffect>("Chemo//SFX//swordSlash");
 
 
             _spriteBatch = new SpriteBatch(GraphicsDevice);

@@ -124,6 +124,13 @@
 /processorParam:Version=3.8.6.0
 /build:Chemo/SFX/chemoDeath.wav
 
+#begin Chemo/SFX/SwordSlash.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.6.0
+/build:Chemo/SFX/SwordSlash.wav
+
 #begin Chemo/sprites/Chemospritesheet.png
 /importer:TextureImporter
 /processor:TextureProcessor

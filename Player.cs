@@ -42,6 +42,7 @@ namespace Nestad_Athor
         public float LevelTransitionCooldown = 0f;
         public int Damage = 10;
         public bool hasPlayed = true;
+        public bool hasPlayedslash = true;
 
         // ---- Chemo sprite sheet animation ----
         // The sheet is a grid of 48x48 frames, 4 per row. Each animation is 3 frames in a row,
@@ -147,6 +148,7 @@ namespace Nestad_Athor
             SpriteBatch spriteBatch, 
             Texture2D playerAttackTexture, 
             SoundEffect chemoDead, 
+            SoundEffect swordSlash,
             Texture2D HealthBarTexture, 
             Texture2D playerTexture, 
             Player player)
@@ -176,6 +178,11 @@ namespace Nestad_Athor
                 hasPlayed = false;
             }
 
+            if (player.IsAttacking && hasPlayedslash == true) //play audio when attacking
+            {
+                swordSlash.Play();
+                hasPlayedslash = false;
+            }
 
             if (player.IsAttacking)
             {
@@ -311,6 +318,7 @@ namespace Nestad_Athor
                !player.IsAttacking && player.Health > 0 && 
                attackCooldown >= playerAttackCooldown)
             {
+
                 player.IsAttacking = true;
                 player.attackTimer = AttackDuration;
             }
@@ -323,6 +331,7 @@ namespace Nestad_Athor
                 {
                     player.IsAttacking = false;
                     attackCooldown = 0f;
+                    hasPlayedslash = true;
                 }
             }
             else

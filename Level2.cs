@@ -96,7 +96,8 @@ namespace Nestad_Athor
             player.PlayerDrawn(game, 
                 spriteBatch, 
                 playerTexture, 
-                game.chemoDead, 
+                game.chemoDead,
+                game.swordSlash,
                 game.HealthBarTexture, 
                 playerAttackTexture, 
                 player);
