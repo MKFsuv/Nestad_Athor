@@ -26,6 +26,7 @@ namespace Nestad_Athor
         public float shootTimer = 0;
         public float ShootInterval = 0.5f;
         public float TearSpeed = 500;
+        public AnimatedTexture animation;
 
         public List<Tears> tearList = new List<Tears>();
 
@@ -37,6 +38,9 @@ namespace Nestad_Athor
 
         {
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            spitters.animation?.Update(deltaTime);
+
             Rectangle playerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
 
             if (spitters.Alive)
@@ -124,7 +128,10 @@ namespace Nestad_Athor
             spriteBatch.Draw(EnemyHealthBarTexture, new Rectangle((int)spitters.x, (int)spitters.y - 21, 102, 12), Color.Black);
             spriteBatch.Draw(EnemyHealthBarTexture, new Rectangle((int)spitters.x + 1, (int)spitters.y - 20, (int)spitters.health * 5, 10), Color.Red);
 
-            spriteBatch.Draw(spittersTexture, new Rectangle((int)spitters.x, (int)spitters.y, 100, 100), Color.Green);
+            if (spitters.animation == null)
+                spitters.animation = new AnimatedTexture(game.SpittersTexture, 3, 8f);
+            spitters.animation.Draw(spriteBatch, new Rectangle((int)spitters.x, (int)spitters.y, 100, 100), Color.White);
+
 
 
             foreach (Tears tear in spitters.tearList)

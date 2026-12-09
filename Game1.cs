@@ -143,8 +143,7 @@ namespace Nestad_Athor
             EnemyHealthBarTexture = new Texture2D(GraphicsDevice, 1, 1);
             EnemyHealthBarTexture.SetData(new[] { Color.White });
 
-            SpittersTexture = new Texture2D(GraphicsDevice, 1, 1);
-            SpittersTexture.SetData(new[] { Color.White });
+            SpittersTexture = Content.Load<Texture2D>("BadGuys//Spitter//Spitterspritesheet");
 
             chunkofflesh = new Texture2D(GraphicsDevice, 1, 1);
             chunkofflesh.SetData(new[] { Color.White });
