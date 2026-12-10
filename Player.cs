@@ -4,11 +4,13 @@ using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
+using System.IO;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+
 
 namespace Nestad_Athor
 {
@@ -43,6 +45,12 @@ namespace Nestad_Athor
         public int Damage = 10;
         public bool hasPlayed = true;
         public bool hasPlayedslash = true;
+        private SoundEffect soundEffect;
+        private SoundEffectInstance soundEffectInstance;
+        private float pitch = 0.75f;
+        private float volume = 0.5f;
+
+
 
         // ---- Chemo sprite sheet animation ----
         // The sheet is a grid of 48x48 frames, 4 per row. Each animation is 3 frames in a row,
@@ -180,6 +188,7 @@ namespace Nestad_Athor
 
             if (player.IsAttacking && hasPlayedslash == true) //play audio when attacking
             {
+                pitch = MathHelper.Clamp(pitch, -1.0f, 1.0f);
                 swordSlash.Play();
                 hasPlayedslash = false;
             }
