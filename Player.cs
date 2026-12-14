@@ -313,9 +313,10 @@ namespace Nestad_Athor
             }
 
             MouseState mouse = Mouse.GetState();
+            Vector2 mouseInGame = Game1.WindowToGame(mouse.Position);   // window position -> game position
 
-            float dx = mouse.X - (player.x + 25);
-            float dy = mouse.Y - (player.y + 25);
+            float dx = mouseInGame.X - (player.x + 25);
+            float dy = mouseInGame.Y - (player.y + 25);
 
             player.rotation = (float)Math.Atan2(dy, dx);
 
@@ -420,7 +421,7 @@ namespace Nestad_Athor
                 player.rollCooldown -= deltaTime;
             }
 
-            Vector2 mousePosition = Mouse.GetState().Position.ToVector2();
+            Vector2 mousePosition = Game1.WindowToGame(Mouse.GetState().Position);
 
             player.distance.X = mousePosition.X - (player.x + 25);
             player.distance.Y = mousePosition.Y - (player.y + 25);

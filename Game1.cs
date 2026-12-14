@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Nestad_Athor.Items;
+using System;
 
 
 //Hi
@@ -58,6 +59,43 @@ namespace Nestad_Athor
 
         KeyboardState previousKeyboardState;
 
+        // Window is like 1800x1080 so everythin is like black
+        public const int VirtualWidth = 1800;
+        public const int VirtualHeight = 1080;
+        RenderTarget2D gameScreen;
+        bool resizing = false;
+
+        static Rectangle screenArea = new Rectangle(0, 0, VirtualWidth, VirtualHeight);
+
+        public static Vector2 WindowToGame(Point windowPoint)
+        {
+            float scale = (float)screenArea.Width / VirtualWidth;
+            return new Vector2((windowPoint.X - screenArea.X) / scale,
+                               (windowPoint.Y - screenArea.Y) / scale);
+        }
+
+        // When the window is resized, make the back buffer match the new window size
+        void OnWindowResized(object sender, EventArgs e)
+        {
+            if (resizing || Window.ClientBounds.Width == 0 || Window.ClientBounds.Height == 0) return;
+            resizing = true;
+            _graphics.PreferredBackBufferWidth = Window.ClientBounds.Width;
+            _graphics.PreferredBackBufferHeight = Window.ClientBounds.Height;
+            _graphics.ApplyChanges();
+            resizing = false;
+        }
+
+        // Max limit or smth
+        Rectangle FitToWindow()
+        {
+            int windowWidth = GraphicsDevice.PresentationParameters.BackBufferWidth;
+            int windowHeight = GraphicsDevice.PresentationParameters.BackBufferHeight;
+            float scale = Math.Min((float)windowWidth / VirtualWidth, (float)windowHeight / VirtualHeight);
+            int width = (int)(VirtualWidth * scale);
+            int height = (int)(VirtualHeight * scale);
+            return new Rectangle((windowWidth - width) / 2, (windowHeight - height) / 2, width, height);
+        }
+
         // Puts the player, enemies and items back to how they start and goes to level 1
         void Restart()
         {
@@ -93,6 +131,8 @@ namespace Nestad_Athor
 
             _graphics.PreferredBackBufferWidth = 1800;
             _graphics.PreferredBackBufferHeight = 1080;
+
+            Window.ClientSizeChanged += OnWindowResized;
         }
 
         protected override void Initialize()
@@ -150,6 +190,8 @@ namespace Nestad_Athor
             StartScreenText = Content.Load<SpriteFont>("Text//StartScreenText");
 
             spriteBatch = new SpriteBatch(GraphicsDevice);
+
+            gameScreen = new RenderTarget2D(GraphicsDevice, VirtualWidth, VirtualHeight);
         }
 
         protected override void Update(GameTime gameTime)
@@ -242,6 +284,8 @@ namespace Nestad_Athor
 
         protected override void Draw(GameTime gameTime)
         {
+            // Draw the whole game onto the 1800x1080 off-screen image first
+            GraphicsDevice.SetRenderTarget(gameScreen);
             GraphicsDevice.Clear(Color.DarkRed);
 
             
@@ -284,6 +328,14 @@ namespace Nestad_Athor
                     break;
             }
             
+
+            // Then stretch that image onto the real window, centred, with black bars if the shape differs
+            GraphicsDevice.SetRenderTarget(null);
+            GraphicsDevice.Clear(Color.Black);
+            screenArea = FitToWindow();
+            spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            spriteBatch.Draw(gameScreen, screenArea, Color.White);
+            spriteBatch.End();
 
             base.Draw(gameTime);
         }
