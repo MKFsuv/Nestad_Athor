@@ -30,7 +30,7 @@ namespace Nestad_Athor
 
         // Tear attack
         public float shootTimer = 0;
-        public float ShootInterval = 0f;      
+        public float ShootInterval = 0.025f;// seconds between tears (0 fired one every frame)      
         public float TearSpeed = 500;
         public float TearAttackDuration = 5f;  
         float tearAttackTimeLeft = 0f;

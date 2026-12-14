@@ -33,7 +33,6 @@ namespace Nestad_Athor
         CancerousCell cancerousCell6 = new CancerousCell(1400, 400, 300);
 
         private GraphicsDeviceManager _graphics;
-        private SpriteBatch _spriteBatch;
         public Texture2D TearTexture;
         SpriteBatch spriteBatch;
         Texture2D LevelWalls;
@@ -56,9 +55,6 @@ namespace Nestad_Athor
         public Texture2D chunkofflesh;
         public SoundEffect chemoDead;
         public SoundEffect swordSlash;
-        public SoundEffect minigun;
-        public SoundEffectInstance _minigun;
-        public SoundEffect minigunEnd;
 
         KeyboardState previousKeyboardState;
 
@@ -77,9 +73,9 @@ namespace Nestad_Athor
 
             cancerousCell = new CancerousCell(1200, 400, 200);
             cancerousCell2 = new CancerousCell(1000, 400, 200);
-            cancerousCell3 = new CancerousCell(1400, 400, 300);
+            cancerousCell3 = new CancerousCell(1400, 400, 200); // same as the start values
             cancerousCell4 = new CancerousCell(20, 20, 300);
-            cancerousCell5 = new CancerousCell(1800, 400, 500);
+            cancerousCell5 = new CancerousCell(1800, 400, 250); // same as the start values
             cancerousCell6 = new CancerousCell(1400, 400, 300);
 
             Level = 1;
@@ -115,7 +111,6 @@ namespace Nestad_Athor
            swordSlash = Content.Load<SoundEffect>("Chemo//SFX//swordSlash");
 
 
-            _spriteBatch = new SpriteBatch(GraphicsDevice);
             
             // List of the creating of Textures
             playerTexture = new Texture2D(GraphicsDevice, 1, 1);
@@ -187,10 +182,6 @@ namespace Nestad_Athor
             else if (keyboardState.IsKeyDown(Keys.NumPad0))
             {
                 Level = 0;
-            }
-            else if (keyboardState.IsKeyDown(Keys.NumPad5))
-            {
-                Level = 5;
             }
             else if (keyboardState.IsKeyDown(Keys.NumPad5))
             {

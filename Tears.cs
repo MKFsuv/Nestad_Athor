@@ -25,7 +25,7 @@ namespace Nestad_Athor
             x += vx * deltaTime;
             y += vy * deltaTime;
 
-            if (y > 1920 || y < -100 || x < -100 || x > 2000)
+            if (y > 1180 || y < -100 || x < -100 || x > 2000)
             {
                 on = false;
             }

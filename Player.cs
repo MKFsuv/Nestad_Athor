@@ -59,32 +59,32 @@ namespace Nestad_Athor
         public int SheetColumns = 4;
         public int SpriteScale = 2;          
 
-        public int WalkDown = 0, WalkUp = 3, WalkSide = 12;
-        const int IdleDown = 66, IdleUp = 69, IdleSide = 63;
-        public int AttackDown = 81, AttackUp = 84, AttackSide = 21;
-        public int Roll = 24;
+        // 8 directions, in this order: Right, DownRight, Down, DownLeft, Left, UpLeft, Up, UpRight.
+        // Each array holds the first frame (counting from 0) of that direction's 3 frames.
+        // Taken from the individual sprites in "Chemo individual sprites" (W/A/S/D names).
+        static readonly int[] WalkFrames = { 21, 6, 45, 0, 12, 3, 57, 9 };
+        static readonly int[] IdleFrames = { 72, 75, 81, 66, 63, 69, 84, 78 };
+        // Roll: right, left, up and down have their own frames; the 4 diagonals share one set.
+        static readonly int[] RollFrames = { 42, 24, 27, 24, 39, 24, 51, 24 };
         public int Death = 60;
         public int FramesPerAnimation = 3;
+        // There are no attack sprites yet, so Chemo holds the idle pose for the
+        // direction he is aiming in while the slash effect plays.
 
-        int animStart = IdleDown;
+        int animStart = IdleFrames[2];
         float animFps = 5f;
         bool animateLoops = true;
         bool animPingPong = true;          
         float animTimer = 0f;
         int animStep = 0;
-        bool facingLeft = false;
+        int direction = 2;   // which of the 8 directions Chemo faces (2 = down)
 
-        // Which way each side-view animation is drawn in the sheet. Walk and idle side frames
-        // face left; the side attack and roll frames face right. The sprite is flipped only when
-        // Chemo should face the other way from how the frames are drawn.
-        bool AnimationDrawnFacingLeft()
+        // Turns an angle (radians, screen y pointing down) into one of the 8 directions:
+        // each direction covers 45 degrees centred on it.
+        static int DirectionFromAngle(float angle)
         {
-            return animStart == WalkSide || animStart == IdleSide;
-        }
-
-        bool ShouldFlip()
-        {
-            return facingLeft != AnimationDrawnFacingLeft();
+            int d = (int)Math.Round(angle / MathHelper.PiOver4);
+            return ((d % 8) + 8) % 8;
         }
 
         
@@ -178,7 +178,7 @@ namespace Nestad_Athor
                 drawSize,
                 drawSize);
             spriteBatch.Draw(game.ChemoSpriteSheet, destination, source, Color.White, 0f, Vector2.Zero,
-                player.ShouldFlip() ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+                SpriteEffects.None, 0f);   // every direction has its own frames, so no flipping
 
             if (player.Health <= 0 && hasPlayed == true) //play audio when dead
             {
@@ -443,10 +443,8 @@ namespace Nestad_Athor
         // Picks which animation to play and moves it forward in time
         void UpdateAnimation(float deltaTime, bool moved)
         {
-            // Face the mouse: up, down, or sideways (left is the right-facing frames flipped)
-            bool facingUp = rotation < -MathHelper.PiOver4 && rotation > -3 * MathHelper.PiOver4;
-            bool facingDown = rotation > MathHelper.PiOver4 && rotation < 3 * MathHelper.PiOver4;
-            facingLeft = Math.Abs(rotation) > MathHelper.PiOver2;
+            // Face the mouse, in one of 8 directions
+            direction = DirectionFromAngle(rotation);
 
             if (Health <= 0)
             {
@@ -454,24 +452,25 @@ namespace Nestad_Athor
             }
             else if (IsRolling)
             {
-                // Roll frames follow the roll's progress so they always line up with the dash
-                SetAnimation(Roll, 0f, false, false);
-                facingLeft = EndRollPos.X < StartRollPos.X;
+                // Roll frames follow the roll's direction and progress so they line up with the dash
+                Vector2 rollDir = EndRollPos - StartRollPos;
+                int rollDirection = rollDir == Vector2.Zero ? direction : DirectionFromAngle((float)Math.Atan2(rollDir.Y, rollDir.X));
+                SetAnimation(RollFrames[rollDirection], 0f, false, false);
                 animStep = Math.Min(FramesPerAnimation - 1, (int)(rollTimer * FramesPerAnimation));
                 return;
             }
             else if (IsAttacking)
             {
-                // 3 frames over the 0.5 second swing
-                SetAnimation(facingUp ? AttackUp : facingDown ? AttackDown : AttackSide, 6f, false, false);
+                // No attack sprites yet: hold the idle pose facing the mouse
+                SetAnimation(IdleFrames[direction], 9f, true, true);
             }
             else if (moved)
             {
-                SetAnimation(facingUp ? WalkUp : facingDown ? WalkDown : WalkSide, 10f, true, true);
+                SetAnimation(WalkFrames[direction], 10f, true, true);
             }
             else
             {
-                SetAnimation(facingUp ? IdleUp : facingDown ? IdleDown : IdleSide, 9f, true, true);
+                SetAnimation(IdleFrames[direction], 9f, true, true);
             }
 
             animTimer += deltaTime;
