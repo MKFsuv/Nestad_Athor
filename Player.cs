@@ -52,7 +52,6 @@ namespace Nestad_Athor
 
 
 
-        // ---- Chemo sprite sheet animation ----
         // The sheet is a grid of 48x48 frames, 4 per row. Each animation is 3 frames in a row,
         // and these are the numbers of their first frames (counting left to right, top to bottom).
         public int FrameSize = 48;
@@ -60,16 +59,13 @@ namespace Nestad_Athor
         public int SpriteScale = 2;          
 
         // 8 directions, in this order: Right, DownRight, Down, DownLeft, Left, UpLeft, Up, UpRight.
-        // Each array holds the first frame (counting from 0) of that direction's 3 frames.
-        // Taken from the individual sprites in "Chemo individual sprites" (W/A/S/D names).
+
         static readonly int[] WalkFrames = { 21, 6, 45, 0, 12, 3, 57, 9 };
         static readonly int[] IdleFrames = { 72, 75, 81, 66, 63, 69, 84, 78 };
-        // Roll: right, left, up and down have their own frames; the 4 diagonals share one set.
+        // Roll
         static readonly int[] RollFrames = { 42, 24, 27, 24, 39, 24, 51, 24 };
         public int Death = 60;
         public int FramesPerAnimation = 3;
-        // There are no attack sprites yet, so Chemo holds the idle pose for the
-        // direction he is aiming in while the slash effect plays.
 
         int animStart = IdleFrames[2];
         float animFps = 5f;
@@ -79,8 +75,8 @@ namespace Nestad_Athor
         int animStep = 0;
         int direction = 2;   // which of the 8 directions Chemo faces (2 = down)
 
-        // Turns an angle (radians, screen y pointing down) into one of the 8 directions:
-        // each direction covers 45 degrees centred on it.
+        // Turns an angle (radians, screen y pointing down) into one of the 8 directions
+        // each direction covers 45 degrees
         static int DirectionFromAngle(float angle)
         {
             int d = (int)Math.Round(angle / MathHelper.PiOver4);
