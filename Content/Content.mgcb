@@ -177,6 +177,20 @@
 /processorParam:Version=3.8.6.0
 /build:SFX/BloodSplat.mp3
 
+#begin SFX/Minigun.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.6.0
+/build:SFX/Minigun.wav
+
+#begin SFX/MinigunEnd.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.6.0
+/build:SFX/MinigunEnd.wav
+
 #begin Text/StartScreenText.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
