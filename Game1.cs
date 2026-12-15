@@ -60,13 +60,20 @@ namespace Nestad_Athor
         public SoundEffect minigun;
         public SoundEffect minigunEnd;
         public static Random soundRandom = new Random();
+        Song backgroundSong;
+
+        void PlaySongFromStart()
+        {
+            MediaPlayer.Stop();
+            MediaPlayer.Play(backgroundSong);
+        }
 
         public static float RandomPitch()
         {
             return (float)(soundRandom.NextDouble() * 0.3 - 0.15);
         }
 
-        public void PlayRandomPitch(SoundEffect sound, float volume = 1f)
+        public void PlayRandomPitch(SoundEffect sound, float volume = 0.05f)
         {
             sound.Play(volume, RandomPitch(), 0f);
         }
@@ -133,6 +140,7 @@ namespace Nestad_Athor
             cancerousCell6 = new CancerousCell(1400, 400, 300);
 
             Level = 1;
+            PlaySongFromStart();
         }
 
 
@@ -168,7 +176,10 @@ namespace Nestad_Athor
            bloodSplat = Content.Load<SoundEffect>("SFX//BloodSplat");
            minigun = Content.Load<SoundEffect>("SFX//Minigun");
            minigunEnd = Content.Load<SoundEffect>("SFX//MinigunEnd");
-           SoundEffect.MasterVolume = 0.7f;
+
+           backgroundSong = Content.Load<Song>("Music//HeartStyle");
+           MediaPlayer.IsRepeating = true;
+           MediaPlayer.Volume = 0.6f;
 
 
             
@@ -222,6 +233,8 @@ namespace Nestad_Athor
 
             KeyboardState keyboardState = Keyboard.GetState();
 
+            int levelBefore = Level;
+
             LoadingScreen.LoadingScreenUpdate(this, gameTime);
 
             //Debug switching between levels using NumPad keys
@@ -260,6 +273,11 @@ namespace Nestad_Athor
             else if (keyboardState.IsKeyDown(Keys.NumPad8))
             {
                 Level = 8;
+            }
+
+            if (levelBefore == 0 && Level != 0)
+            {
+                PlaySongFromStart();
             }
 
             // Press R to restart (only once per press, and not on the start screen)
@@ -309,7 +327,7 @@ namespace Nestad_Athor
 
         protected override void Draw(GameTime gameTime)
         {
-            // Draw the whole game onto the 1800x1080 off-screen image first
+            // This little thingy draws the whole game on 1800x1080
             GraphicsDevice.SetRenderTarget(gameScreen);
             GraphicsDevice.Clear(Color.DarkRed);
 
@@ -354,9 +372,9 @@ namespace Nestad_Athor
             }
             
 
-            // Then stretch that image onto the real window, centred, with black bars if the shape differs
+            // And this little thingy streches the game screen so it doesn't look ugly yk
             GraphicsDevice.SetRenderTarget(null);
-            GraphicsDevice.Clear(Color.Black);
+            GraphicsDevice.Clear(Color.DarkRed); //change this to what color u want idm
             screenArea = FitToWindow();
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             spriteBatch.Draw(gameScreen, screenArea, Color.White);

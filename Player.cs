@@ -178,14 +178,14 @@ namespace Nestad_Athor
 
             if (player.Health <= 0 && hasPlayed == true) //play audio when dead
             {
-                chemoDead.Play();
+                chemoDead.Play(0.05f, 0f, 0f);
                 hasPlayed = false;
             }
 
             if (player.IsAttacking && hasPlayedslash == true) //play audio when attacking
             {
                 pitch = MathHelper.Clamp(pitch, -1.0f, 1.0f);
-                game.PlayRandomPitch(swordSlash);
+                game.PlayRandomPitch(swordSlash, 0.7f);
                 hasPlayedslash = false;
             }
 

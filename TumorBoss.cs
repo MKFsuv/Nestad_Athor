@@ -93,6 +93,7 @@ namespace Nestad_Athor
             {
                 minigunLoop = game.minigun.CreateInstance();
                 minigunLoop.IsLooped = true;
+                minigunLoop.Volume = 0.05f;
             }
 
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -235,7 +236,7 @@ namespace Nestad_Athor
 
                 if (hitWall)
                 {
-                    game.PlayRandomPitch(game.bloodSplat, 0.5f);
+                    game.PlayRandomPitch(game.bloodSplat);
                 }
 
                 if (ball.Hitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f && !player.IsRolling)
