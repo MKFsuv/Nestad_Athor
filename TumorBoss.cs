@@ -417,13 +417,13 @@ namespace Nestad_Athor
             foreach (Tears tear in tearList)
             {
                 float angle = (float)Math.Atan2(tear.vy, tear.vx);
-                spriteBatch.Draw(game.TearsTexture, new Vector2(tear.x, tear.y), null, Color.White,
+                spriteBatch.Draw(game.PinkTearsTexture, new Vector2(tear.x, tear.y), null, Color.White, 
                     angle, tearOrigin, tearScale, SpriteEffects.None, 0f);
             }
 
             foreach (BouncingBall ball in balls)
             {
-                spriteBatch.Draw(game.TearsTexture, ball.Hitbox, Color.HotPink);
+                spriteBatch.Draw(game.PinkTearsTexture, ball.Hitbox, Color.White);
             }
 
             if (Alive)

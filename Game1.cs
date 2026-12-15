@@ -49,6 +49,7 @@ namespace Nestad_Athor
         Texture2D PlayerHitboxTexture;
         public Texture2D SpittersTexture;
         public Texture2D TearsTexture;
+        public Texture2D PinkTearsTexture;
         public Texture2D ChemoSpriteSheet;
         public Texture2D HealthBarTexture;
         public Texture2D EnemyHealthBarTexture;
@@ -203,6 +204,29 @@ namespace Nestad_Athor
             loadingScreenTexture = Content.Load<Texture2D>("LoadingScreen//LoadingScreen");
 
             TearsTexture = Content.Load<Texture2D>("Assets//Tear");
+
+            // Fleshy pink copy of the tear sprite for the brain boss. Each pixel's
+            // shading is remapped onto the brain sprite's own range of pinks,
+            // from its shadow tone up to its highlight.
+            Color[] tearPixels = new Color[TearsTexture.Width * TearsTexture.Height];
+            TearsTexture.GetData(tearPixels);
+            int maxBrightness = 1;
+            foreach (Color c in tearPixels)
+                if (c.A > 0)
+                    maxBrightness = System.Math.Max(maxBrightness, System.Math.Max(c.R, System.Math.Max(c.G, c.B)));
+            Color fleshShadow = new Color(206, 126, 126);
+            Color fleshHighlight = new Color(255, 209, 209);
+            for (int i = 0; i < tearPixels.Length; i++)
+            {
+                Color c = tearPixels[i];
+                if (c.A == 0) continue;
+                float t = System.Math.Max(c.R, System.Math.Max(c.G, c.B)) / (float)maxBrightness;
+                Color pink = Color.Lerp(fleshShadow, fleshHighlight, t) * (c.A / 255f); // textures are premultiplied
+                pink.A = c.A;
+                tearPixels[i] = pink;
+            }
+            PinkTearsTexture = new Texture2D(GraphicsDevice, TearsTexture.Width, TearsTexture.Height);
+            PinkTearsTexture.SetData(tearPixels);
 
             ChemoSpriteSheet = Content.Load<Texture2D>("Chemo/sprites/Chemospritesheet");
             HealthBarTexture = new Texture2D(GraphicsDevice, 1, 1);
