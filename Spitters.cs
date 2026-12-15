@@ -94,6 +94,7 @@ namespace Nestad_Athor
                                 vx = direction.X * spitters.TearSpeed,
                                 vy = direction.Y * spitters.TearSpeed
                             });
+                            game.PlayRandomPitch(game.bloodSplat);
                         }
                     }
                 }

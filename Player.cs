@@ -185,7 +185,7 @@ namespace Nestad_Athor
             if (player.IsAttacking && hasPlayedslash == true) //play audio when attacking
             {
                 pitch = MathHelper.Clamp(pitch, -1.0f, 1.0f);
-                swordSlash.Play();
+                game.PlayRandomPitch(swordSlash);
                 hasPlayedslash = false;
             }
 

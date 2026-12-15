@@ -32,7 +32,7 @@ namespace Nestad_Athor
             
             Rectangle PlayerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
 
-            tumor.TumorBossLogic(gameTime, player);
+            tumor.TumorBossLogic(game, gameTime, player);
 
 
             player.PlayerMovement(gameTime, player, cancerousCell);

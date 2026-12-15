@@ -56,6 +56,20 @@ namespace Nestad_Athor
         public Texture2D chunkofflesh;
         public SoundEffect chemoDead;
         public SoundEffect swordSlash;
+        public SoundEffect bloodSplat;
+        public SoundEffect minigun;
+        public SoundEffect minigunEnd;
+        public static Random soundRandom = new Random();
+
+        public static float RandomPitch()
+        {
+            return (float)(soundRandom.NextDouble() * 0.3 - 0.15);
+        }
+
+        public void PlayRandomPitch(SoundEffect sound, float volume = 1f)
+        {
+            sound.Play(volume, RandomPitch(), 0f);
+        }
 
         KeyboardState previousKeyboardState;
 
@@ -99,6 +113,8 @@ namespace Nestad_Athor
         // Puts the player, enemies and items back to how they start and goes to level 1
         void Restart()
         {
+            tumor.StopMinigun();
+
             tears = new Tears(0, 0);
             player = new Player();
             damage = new Damage_up_items();
@@ -149,6 +165,10 @@ namespace Nestad_Athor
             //Area for sounds 
            chemoDead = Content.Load<SoundEffect>("Chemo//SFX//chemoDeath");
            swordSlash = Content.Load<SoundEffect>("Chemo//SFX//swordSlash");
+           bloodSplat = Content.Load<SoundEffect>("SFX//BloodSplat");
+           minigun = Content.Load<SoundEffect>("SFX//Minigun");
+           minigunEnd = Content.Load<SoundEffect>("SFX//MinigunEnd");
+           SoundEffect.MasterVolume = 0.7f;
 
 
             
@@ -276,6 +296,11 @@ namespace Nestad_Athor
                 case 8:
                     Level8.Level8Update(this, gameTime, player, cancerousCell, damage, tumor);
                     break;
+            }
+
+            if (Level != 8)
+            {
+                tumor.StopMinigun();
             }
 
 

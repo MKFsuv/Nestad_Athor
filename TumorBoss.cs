@@ -71,8 +71,30 @@ namespace Nestad_Athor
 
         public AnimatedTexture animation;
 
-        public void TumorBossLogic(GameTime gameTime, Player player)
+        SoundEffectInstance minigunLoop;
+
+        public void StopMinigun()
         {
+            if (minigunLoop != null)
+            {
+                minigunLoop.Stop();
+            }
+        }
+
+        void EndMinigun(Game1 game)
+        {
+            StopMinigun();
+            game.PlayRandomPitch(game.minigunEnd);
+        }
+
+        public void TumorBossLogic(Game1 game, GameTime gameTime, Player player)
+        {
+            if (minigunLoop == null)
+            {
+                minigunLoop = game.minigun.CreateInstance();
+                minigunLoop.IsLooped = true;
+            }
+
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             Rectangle playerHitbox = new Rectangle((int)player.x, (int)player.y, 50, 50);
 
@@ -93,6 +115,11 @@ namespace Nestad_Athor
                 {
                     Alive = false;
                     balls.Clear();
+
+                    if (tearAttackTimeLeft > 0f)
+                    {
+                        EndMinigun(game);
+                    }
                     tearAttackTimeLeft = 0f;
                 }
             }
@@ -122,6 +149,7 @@ namespace Nestad_Athor
                     if (tearAttackTimeLeft <= 0f)
                     {
                         attackCooldown = AttackDelay;
+                        EndMinigun(game);
                     }
                 }
                 else
@@ -137,11 +165,14 @@ namespace Nestad_Athor
                             // Attack 1: tear shotss
                             tearAttackTimeLeft = TearAttackDuration;
                             shootTimer = 0f;
+                            minigunLoop.Pitch = Game1.RandomPitch();
+                            minigunLoop.Play();
                         }
                         else if (attack == 1)
                         {
                             // Attack 2: bouncing balls
                             SpawnBalls();
+                            game.PlayRandomPitch(game.bloodSplat);
                             attackCooldown = AttackDelay;
                         }
                         else
@@ -174,30 +205,39 @@ namespace Nestad_Athor
                 ball.Position += ball.Velocity * deltaTime;
 
                 
+                bool hitWall = false;
+
                 if (ball.Position.X < 19)
                 {
                     ball.Position.X = 19;
                     ball.Velocity.X = Math.Abs(ball.Velocity.X);
+                    hitWall = true;
                 }
                 else if (ball.Position.X + ball.Size > 1780)
                 {
                     ball.Position.X = 1780 - ball.Size;
                     ball.Velocity.X = -Math.Abs(ball.Velocity.X);
+                    hitWall = true;
                 }
 
                 if (ball.Position.Y < 19)
                 {
                     ball.Position.Y = 19;
                     ball.Velocity.Y = Math.Abs(ball.Velocity.Y);
+                    hitWall = true;
                 }
                 else if (ball.Position.Y + ball.Size > 1060)
                 {
                     ball.Position.Y = 1060 - ball.Size;
                     ball.Velocity.Y = -Math.Abs(ball.Velocity.Y);
+                    hitWall = true;
                 }
 
-                
-               
+                if (hitWall)
+                {
+                    game.PlayRandomPitch(game.bloodSplat, 0.5f);
+                }
+
                 if (ball.Hitbox.Intersects(playerHitbox) && player.hitCooldown <= 0f && !player.IsRolling)
                 {
                     player.Health -= 10;
