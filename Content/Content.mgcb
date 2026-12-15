@@ -170,6 +170,13 @@
 /processorParam:Version=3.8.6.0
 /build:LoadingScreen/LoadingScreen.jpeg
 
+#begin SFX/BloodSplat.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.6.0
+/build:SFX/BloodSplat.mp3
+
 #begin Text/StartScreenText.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
